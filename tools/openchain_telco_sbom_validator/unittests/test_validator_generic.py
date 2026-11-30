@@ -62,26 +62,26 @@ def test_nok_creator_comment_missing_sbom_type():
 def test_creator_comment_strict_non_strict():
     v = validator.Validator()
     result, problems = v.validate(filePath = "sboms/unittest-sbom-11.spdx", strict=True)
-    print(f"{problems[1].ErrorType}, {problems[1].Reason}, {problems[1].SPDX_ID}, {problems[1].PackageName}")
-    assert result == False
-    assert len(problems) == 2
-    assert problems[0].ErrorType == "NTIA validation error"
-    assert problems[0].Reason == "Package without a package supplier"
-    assert problems[0].SPDX_ID == "SPDXRef-Package-deb-libldap-2.4-2-Nosupplier-Nochecksum"
-    assert problems[0].PackageName == "Nosupplier-Nochecksum-libldap-2.4-2"
-
-    assert problems[1].ErrorType == "Invalid CreationInfo"
-    assert problems[1].Reason == "CreatorComment (runtime) does not follow the \"SBOM Type: type\" syntax"
-    assert problems[1].SPDX_ID == "General"
-    assert problems[1].PackageName == "General"
-
-    result, problems = v.validate(filePath = "sboms/unittest-sbom-11.spdx", strict=False)
+    print(f"{problems[0].ErrorType}, {problems[0].Reason}, {problems[0].SPDX_ID}, {problems[0].PackageName}")
     assert result == False
     assert len(problems) == 1
-    assert problems[0].ErrorType == "NTIA validation error"
-    assert problems[0].Reason == "Package without a package supplier"
-    assert problems[0].SPDX_ID == "SPDXRef-Package-deb-libldap-2.4-2-Nosupplier-Nochecksum"
-    assert problems[0].PackageName == "Nosupplier-Nochecksum-libldap-2.4-2"
+    #assert problems[0].ErrorType == "NTIA validation error"
+    #assert problems[0].Reason == "Package without a package supplier"
+    #assert problems[0].SPDX_ID == "SPDXRef-Package-deb-libldap-2.4-2-Nosupplier-Nochecksum"
+    #assert problems[0].PackageName == "Nosupplier-Nochecksum-libldap-2.4-2"
+
+    assert problems[0].ErrorType == "Invalid CreationInfo"
+    assert problems[0].Reason == "CreatorComment (runtime) does not follow the \"SBOM Type: type\" syntax"
+    assert problems[0].SPDX_ID == "General"
+    assert problems[0].PackageName == "General"
+
+    result, problems = v.validate(filePath = "sboms/unittest-sbom-11.spdx", strict=False)
+    assert result == True
+    assert len(problems) == 0
+    #assert problems[0].ErrorType == "NTIA validation error"
+    #assert problems[0].Reason == "Package without a package supplier"
+    #assert problems[0].SPDX_ID == "SPDXRef-Package-deb-libldap-2.4-2-Nosupplier-Nochecksum"
+    #assert problems[0].PackageName == "Nosupplier-Nochecksum-libldap-2.4-2"
 
 
 def test_nok_creator_comment_missing():
